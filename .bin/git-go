@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env zsh
 
 url=$1
 stripped_url="${url#https://}"

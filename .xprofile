@@ -1,5 +1,5 @@
 xrdb -merge ~/.Xresources
+export GI_TYPELIB_PATH="$HOME/.nix-profile/lib/girepository-1.0:$GI_TYPELIB_PATH"
 udiskie &
-sxhkd &
 picom -b
 

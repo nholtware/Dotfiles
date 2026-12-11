@@ -12,11 +12,10 @@ local lain = require("lain")
 local naughty = require("naughty")
 local menubar = require("menubar")
 local hotkeys_popup = require("awful.hotkeys_popup").widget
-local newtwork_manager_widget = require("network-manager-widget.netmgr")
+local network_manager_widget = require("awesome-networkmanager-widget")
 -- Enable hotkeys help widget for VIM and other apps
 -- when client with a matching name is opened:
 require("awful.hotkeys_popup.keys")
-local vicious = require("vicious")
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
@@ -45,11 +44,7 @@ end
 
 -- {{{ Variable definitions
 -- Themes define colours, icons, font and wallpapers.
-beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/nord/theme.lua")
-local wallpaper_path = "/home/noaoh/Pictures/wallpapers/"
-beautiful.wallpaper = wallpaper_path.."wallhaven-288gj9-blue.png"
-
-local currently_listening_widget = require("currently-listening-widget")
+beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/awesome-solarized/dark/theme.lua")
 
 
 terminal = "urxvt"
@@ -244,7 +239,7 @@ local function client_menu_toggle_fn()
 
                                 -- Each screen has its own tag table.
                                 awful.tag(
-                                    { "\u{eb01}", "\u{eac4}", "\u{f001}", "\u{f151f}", "\u{f1064}", "\u{ead8}", "\u{f27a}", "\u{f0508}" },
+                                    { "", "", "", "󱔟", "󱁤", "", "", "󰔈" },
                                     s,
                                     awful.layout.layouts[1]
                                 )
@@ -318,7 +313,6 @@ local function client_menu_toggle_fn()
                                         },
                                         {
                                                 layout = wibox.layout.flex.horizontal,
-                                                currently_listening_widget,
                                         },
                                         { -- Right widgets
                                                 layout = wibox.layout.fixed.horizontal,
